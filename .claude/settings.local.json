@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/rohandalvi/Documents/Programming/med-adherence-bot/med-adherence-bot/**)"
+    ]
+  }
+}
