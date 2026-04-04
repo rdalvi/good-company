@@ -1,11 +1,8 @@
 export const dynamic = 'force-dynamic'
 
 import { createSupabaseServiceClient } from '@/lib/supabase/server'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { Users, PhoneCall, Mic, Phone } from 'lucide-react'
+import { Users, PhoneCall, Mic, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
 
 async function getStats() {
   const supabase = createSupabaseServiceClient()
@@ -42,14 +39,14 @@ async function getRecentCalls(): Promise<RecentCall[]> {
 
 function StatusBadge({ status }: { status: string }) {
   const map: Record<string, string> = {
-    completed: 'bg-green-100 text-green-700',
+    completed: 'bg-emerald-100 text-emerald-700',
     'in-progress': 'bg-blue-100 text-blue-700',
-    'no-answer': 'bg-yellow-100 text-yellow-700',
+    'no-answer': 'bg-amber-100 text-amber-700',
     failed: 'bg-red-100 text-red-700',
-    queued: 'bg-gray-100 text-gray-700',
+    queued: 'bg-[#E8E2D9] text-[#6B7B74]',
   }
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${map[status] ?? 'bg-gray-100 text-gray-700'}`}>
+    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${map[status] ?? 'bg-[#E8E2D9] text-[#6B7B74]'}`}>
       {status}
     </span>
   )
@@ -61,92 +58,70 @@ export default async function DashboardPage() {
   return (
     <div className="p-8 max-w-5xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900">Overview</h1>
-        <p className="text-sm text-gray-500 mt-1">Your AI companion network at a glance</p>
+        <p className="text-[#8B6E4E] text-xs font-medium tracking-widest uppercase mb-1">Dashboard</p>
+        <h1 className="text-2xl font-bold text-[#1C2B26] tracking-tight">Overview</h1>
       </div>
 
       <div className="grid grid-cols-4 gap-4">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-medium text-gray-500 flex items-center gap-1.5">
-              <Users className="w-3.5 h-3.5" /> Companions
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-semibold">{stats.totalCompanions}</div>
-            <div className="text-xs text-gray-500">{stats.activeCompanions} active</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-medium text-gray-500 flex items-center gap-1.5">
-              <PhoneCall className="w-3.5 h-3.5" /> Calls This Week
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-semibold">{stats.callsThisWeek}</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-medium text-gray-500 flex items-center gap-1.5">
-              <Mic className="w-3.5 h-3.5" /> Recordings
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-semibold">{stats.totalRecordings}</div>
-          </CardContent>
-        </Card>
-        <Card className="bg-gray-900 text-white">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-medium text-gray-400">Quick Actions</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Link href="/dashboard/companions/new">
-              <Button size="sm" variant="secondary" className="w-full text-xs">
-                + New Companion
-              </Button>
-            </Link>
-          </CardContent>
-        </Card>
+        {[
+          { label: 'Companions', icon: Users, value: stats.totalCompanions, sub: `${stats.activeCompanions} active` },
+          { label: 'Calls This Week', icon: PhoneCall, value: stats.callsThisWeek, sub: 'last 7 days' },
+          { label: 'Recordings', icon: Mic, value: stats.totalRecordings, sub: 'total' },
+        ].map(({ label, icon: Icon, value, sub }) => (
+          <div key={label} className="bg-[#FDFCF9] border border-[#E8E2D9] rounded-2xl p-5">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-[#6B7B74] mb-3">
+              <Icon className="w-3.5 h-3.5" />
+              {label}
+            </div>
+            <div className="text-3xl font-bold text-[#1C2B26] tracking-tight">{value}</div>
+            <div className="text-xs text-[#6B7B74] mt-1">{sub}</div>
+          </div>
+        ))}
+        <div className="bg-[#2C4A3E] rounded-2xl p-5 flex flex-col justify-between">
+          <p className="text-xs font-medium text-[#A8C4B8]">Quick action</p>
+          <Link
+            href="/dashboard/companions/new"
+            className="flex items-center justify-between gap-2 bg-[#E8D5B0] hover:bg-[#dcc89e] text-[#1C2B26] text-xs font-semibold px-3 py-2.5 rounded-xl transition-colors mt-4"
+          >
+            + New Companion
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
       </div>
 
       <div>
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="text-sm font-semibold text-gray-900">Recent Calls</h2>
-          <Link href="/dashboard/recordings" className="text-xs text-gray-500 hover:text-gray-700">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-sm font-semibold text-[#1C2B26]">Recent Calls</h2>
+          <Link href="/dashboard/recordings" className="text-xs text-[#6B7B74] hover:text-[#1C2B26] transition-colors">
             View all →
           </Link>
         </div>
-        <Card>
-          <div className="divide-y divide-gray-100">
-            {recentCalls.length === 0 ? (
-              <div className="px-4 py-8 text-center text-sm text-gray-400">
-                No calls yet. Create a companion to get started.
-              </div>
-            ) : (
-              recentCalls.map(call => {
-                const companion = call.companion as { name: string; recipient_name: string } | null
-                return (
-                  <div key={call.id} className="px-4 py-3 flex items-center gap-4">
-                    <div className="flex-1 min-w-0">
-                      <div className="text-sm font-medium text-gray-900 truncate">
-                        {companion?.name ?? 'Unknown'} → {companion?.recipient_name ?? '—'}
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        {new Date(call.created_at).toLocaleDateString('en-US', {
-                          month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
-                        })}
-                        {call.duration_seconds && ` · ${Math.round(call.duration_seconds / 60)}m`}
-                      </div>
+        <div className="bg-[#FDFCF9] border border-[#E8E2D9] rounded-2xl overflow-hidden">
+          {recentCalls.length === 0 ? (
+            <div className="px-4 py-10 text-center text-sm text-[#6B7B74]">
+              No calls yet. Create a companion to get started.
+            </div>
+          ) : (
+            <div className="divide-y divide-[#E8E2D9]">
+              {recentCalls.map(call => (
+                <div key={call.id} className="px-5 py-3.5 flex items-center gap-4">
+                  <div className="flex-1 min-w-0">
+                    <div className="text-sm font-medium text-[#1C2B26] truncate">
+                      {call.companion?.name ?? 'Unknown'} → {call.companion?.recipient_name ?? '—'}
                     </div>
-                    <StatusBadge status={call.status} />
+                    <div className="text-xs text-[#6B7B74] mt-0.5">
+                      {new Date(call.created_at).toLocaleDateString('en-US', {
+                        month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                      })}
+                      {call.duration_seconds && ` · ${Math.round(call.duration_seconds / 60)}m`}
+                    </div>
                   </div>
-                )
-              })
-            )}
-          </div>
-        </Card>
+                  <StatusBadge status={call.status} />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )

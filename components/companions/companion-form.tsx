@@ -70,109 +70,84 @@ export function CompanionForm() {
     }
   }
 
-  return (
-    <form onSubmit={handleSubmit} className="max-w-2xl space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <User className="w-4 h-4" />
-            Companion Identity
-          </CardTitle>
-          <CardDescription>Set the AI companion's name and persona</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="name">Companion name <span className="text-red-500">*</span></Label>
-              <Input
-                id="name"
-                placeholder="Dorothy"
-                value={form.name}
-                onChange={e => update('name', e.target.value)}
-              />
-              <p className="text-xs text-gray-500">The AI's persona name (e.g., Dorothy, Margaret)</p>
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="voice">Voice</Label>
-              <Select value={form.voice_id} onValueChange={v => v && update('voice_id', v)}>
-                <SelectTrigger id="voice">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {VOICE_OPTIONS.map(v => (
-                    <SelectItem key={v.id} value={v.id}>{v.name}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+  const section = (icon: React.ReactNode, title: string, description: string, content: React.ReactNode) => (
+    <div className="bg-[#FDFCF9] border border-[#E8E2D9] rounded-2xl overflow-hidden">
+      <div className="px-6 py-4 border-b border-[#E8E2D9] flex items-center gap-2">
+        <div className="text-[#2C4A3E]">{icon}</div>
+        <div>
+          <div className="text-sm font-semibold text-[#1C2B26]">{title}</div>
+          <div className="text-xs text-[#6B7B74]">{description}</div>
+        </div>
+      </div>
+      <div className="px-6 py-5">{content}</div>
+    </div>
+  )
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Phone className="w-4 h-4" />
-            Recipient Details
-          </CardTitle>
-          <CardDescription>The elderly person this companion will call</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="recipient_name">Recipient name <span className="text-red-500">*</span></Label>
-              <Input
-                id="recipient_name"
-                placeholder="Grandma Rose"
-                value={form.recipient_name}
-                onChange={e => update('recipient_name', e.target.value)}
-              />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="recipient_phone">Phone number <span className="text-red-500">*</span></Label>
-              <Input
-                id="recipient_phone"
-                placeholder="+1 (555) 000-0000"
-                value={form.recipient_phone}
-                onChange={e => update('recipient_phone', e.target.value)}
-              />
-            </div>
+  return (
+    <form onSubmit={handleSubmit} className="max-w-2xl space-y-5">
+      {section(
+        <User className="w-4 h-4" />,
+        'Companion Identity',
+        "Set the AI companion's name and persona",
+        <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="name" className="text-[#1C2B26] text-xs font-medium">Companion name <span className="text-red-400">*</span></Label>
+            <Input id="name" placeholder="Dorothy" value={form.name} onChange={e => update('name', e.target.value)} />
+            <p className="text-xs text-[#6B7B74]">The AI's persona name (e.g., Dorothy, Margaret)</p>
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="area_code">Preferred area code for companion's number</Label>
-            <Input
-              id="area_code"
-              placeholder="415"
-              value={form.area_code}
-              onChange={e => update('area_code', e.target.value)}
-              className="w-28"
-              maxLength={3}
-            />
+            <Label htmlFor="voice" className="text-[#1C2B26] text-xs font-medium">Voice</Label>
+            <Select value={form.voice_id} onValueChange={v => v && update('voice_id', v)}>
+              <SelectTrigger id="voice"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {VOICE_OPTIONS.map(v => <SelectItem key={v.id} value={v.id}>{v.name}</SelectItem>)}
+              </SelectContent>
+            </Select>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Calendar className="w-4 h-4" />
-            Call Schedule
-          </CardTitle>
-          <CardDescription>When should this companion call? (optional — can be set later)</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ScheduleEditor value={schedule} onChange={setSchedule} />
-        </CardContent>
-      </Card>
+      {section(
+        <Phone className="w-4 h-4" />,
+        'Recipient Details',
+        'The person this companion will call',
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="recipient_name" className="text-[#1C2B26] text-xs font-medium">Recipient name <span className="text-red-400">*</span></Label>
+              <Input id="recipient_name" placeholder="Grandma Rose" value={form.recipient_name} onChange={e => update('recipient_name', e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="recipient_phone" className="text-[#1C2B26] text-xs font-medium">Phone number <span className="text-red-400">*</span></Label>
+              <Input id="recipient_phone" placeholder="4155551234" value={form.recipient_phone} onChange={e => update('recipient_phone', e.target.value)} />
+            </div>
+          </div>
+        </div>
+      )}
 
-      <div className="flex gap-3">
-        <Button type="button" variant="outline" onClick={() => router.back()}>
+      {section(
+        <Calendar className="w-4 h-4" />,
+        'Call Schedule',
+        'When should this companion call? (optional — can be set later)',
+        <ScheduleEditor value={schedule} onChange={setSchedule} />
+      )}
+
+      <div className="flex gap-3 pt-1">
+        <button
+          type="button"
+          onClick={() => router.back()}
+          className="px-5 py-2.5 rounded-full border border-[#E8E2D9] text-sm font-medium text-[#4A5C55] hover:bg-[#E8E2D9] transition-colors"
+        >
           Cancel
-        </Button>
-        <Button type="submit" disabled={loading} className="gap-1.5">
+        </button>
+        <button
+          type="submit"
+          disabled={loading}
+          className="flex items-center gap-1.5 bg-[#2C4A3E] hover:bg-[#1C3530] text-[#E8D5B0] text-sm font-medium px-6 py-2.5 rounded-full transition-colors disabled:opacity-60"
+        >
           {loading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
           Create Companion
-        </Button>
+        </button>
       </div>
     </form>
   )

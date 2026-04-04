@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" width="200" height="40">
+  <!-- Circle mark -->
+  <circle cx="20" cy="20" r="14" fill="#2C4A3E"/>
+  <circle cx="20" cy="20" r="5" fill="#E8D5B0"/>
+  <!-- Wordmark -->
+  <text x="42" y="26" font-family="Georgia, serif" font-size="18" font-weight="600" letter-spacing="-0.3" fill="#1C2B26">Good Company</text>
+</svg>

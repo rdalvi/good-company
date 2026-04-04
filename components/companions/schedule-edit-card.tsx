@@ -51,10 +51,14 @@ export function ScheduleEditCard({ companionId, initialSchedule }: ScheduleEditC
       </CardHeader>
       <CardContent className="space-y-4">
         <ScheduleEditor value={schedule} onChange={setSchedule} />
-        <Button onClick={save} disabled={loading} className="gap-1.5" size="sm">
+        <button
+          onClick={save}
+          disabled={loading}
+          className="flex items-center gap-1.5 bg-[#2C4A3E] hover:bg-[#1C3530] text-[#E8D5B0] text-sm font-medium px-5 py-2.5 rounded-full transition-colors disabled:opacity-60"
+        >
           {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
           Save Schedule
-        </Button>
+        </button>
       </CardContent>
     </Card>
   )

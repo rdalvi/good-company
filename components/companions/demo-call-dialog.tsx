@@ -42,10 +42,13 @@ export function DemoCallDialog({ companionId, companionName }: DemoCallDialogPro
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
-        <Button variant="outline" size="sm" className="gap-1.5" onClick={() => setOpen(true)}>
-          <PhoneCall className="w-3.5 h-3.5" />
+        <button
+          className="flex items-center gap-1.5 border border-[#E8E2D9] bg-[#FDFCF9] hover:bg-[#E8E2D9] text-[#4A5C55] hover:text-[#1C2B26] text-xs font-medium px-3 py-1.5 rounded-full transition-colors"
+          onClick={() => setOpen(true)}
+        >
+          <PhoneCall className="w-3 h-3" />
           Demo Call
-        </Button>
+        </button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
